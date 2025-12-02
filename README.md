@@ -32,10 +32,6 @@ Abra no Visual Studio ou VS Code.
 
 Execute a aplicação (F5 no VS ou dotnet run).
 
-Acesse Swagger para testar:
-
-http://localhost:5084/swagger
-
 Observações
 
 Dados temporários: banco em memória, os registros desaparecem ao reiniciar.
