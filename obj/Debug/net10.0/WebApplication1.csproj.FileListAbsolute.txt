@@ -34,3 +34,4 @@ C:\Users\USUARIO\source\repos\P2plataformadessistemas\WebApplication1\obj\Debug\
 C:\Users\USUARIO\source\repos\P2plataformadessistemas\WebApplication1\obj\Debug\net10.0\WebApplication1.pdb
 C:\Users\USUARIO\source\repos\P2plataformadessistemas\WebApplication1\obj\Debug\net10.0\WebApplication1.genruntimeconfig.cache
 C:\Users\USUARIO\source\repos\P2plataformadessistemas\WebApplication1\obj\Debug\net10.0\ref\WebApplication1.dll
+C:\Users\USUARIO\source\repos\P2plataformadessistemas\WebApplication1\obj\Debug\net10.0\WebApplication1.sourcelink.json

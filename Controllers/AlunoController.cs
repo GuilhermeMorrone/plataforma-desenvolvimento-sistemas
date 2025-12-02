@@ -36,10 +36,18 @@ namespace P2plataformadessistemas.Controllers
 
         // POST: api/alunos
         [HttpPost]
-        public async Task<ActionResult<Aluno>> PostAluno(Aluno aluno)
+        public async Task<ActionResult<Aluno>> PostAluno(AlunoDTO alunoDto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
+
+            var aluno = new Aluno
+            {
+                Nome = alunoDto.Nome,
+                Email = alunoDto.Email,
+                DataNascimento = alunoDto.DataNascimento,
+                Ativo = alunoDto.Ativo
+            };
 
             _context.Alunos.Add(aluno);
             await _context.SaveChangesAsync();
@@ -49,20 +57,20 @@ namespace P2plataformadessistemas.Controllers
 
         // PUT: api/alunos/5
         [HttpPut("{id}")]
-        public async Task<ActionResult<Aluno>> PutAluno(int id, Aluno alunoAtualizado)
+        public async Task<ActionResult> PutAluno(int id, AlunoDTO alunoDto)
         {
-            var aluno = await _context.Alunos.FindAsync(id);
-            if (aluno == null)
+            var alunoExistente = await _context.Alunos.FindAsync(id);
+            if (alunoExistente == null)
                 return NotFound();
 
-            aluno.Nome = alunoAtualizado.Nome;
-            aluno.Email = alunoAtualizado.Email;
-            aluno.DataNascimento = alunoAtualizado.DataNascimento;
-            aluno.Ativo = alunoAtualizado.Ativo;
+            alunoExistente.Nome = alunoDto.Nome;
+            alunoExistente.Email = alunoDto.Email;
+            alunoExistente.DataNascimento = alunoDto.DataNascimento;
+            alunoExistente.Ativo = alunoDto.Ativo;
 
             await _context.SaveChangesAsync();
 
-            return Ok(aluno);
+            return Ok(alunoExistente);
         }
 
         // DELETE: api/alunos/5
